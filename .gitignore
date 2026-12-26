@@ -1,0 +1,14 @@
+# Private runtime data — never commit your workbench ledger
+/data/workbench-state.json
+/data/*.json
+!/data/.gitkeep
+/data/*.tmp
+/data/*.bak
+
+# Local environment and tooling
+.env
+.env.*
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

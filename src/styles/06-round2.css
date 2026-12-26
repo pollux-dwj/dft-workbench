@@ -1,0 +1,2396 @@
+/* ==========================================================================
+   轻量 DFT 研究台 · v2 round-2
+   06-round2.css — VS Code 风格项目 Explorer / 项目工作区 / 任务台账补充
+   --------------------------------------------------------------------------
+   仅针对本轮新增结构：.dfw-view-projects（双栏 Explorer + 工作区）、
+   .dfw-view-tasks 的归档 / 恢复 / 对比台账、.dfw-segment 五页签。
+   沿用 01-base.css 的纸感浅底、墨蓝文字、青绿主色与既有圆角 / 阴影节奏；
+   不改动任何旧组件契约。所有动画均尊重 prefers-reduced-motion。
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 项目视图 · Explorer 双栏骨架
+   ========================================================================== */
+
+.dfw-view-projects {
+  --dfw-explorer-tree: 304px;
+  padding-top: 24px;
+  padding-bottom: 30px;
+}
+
+.dfw-explorer {
+  display: grid;
+  grid-template-columns: var(--dfw-explorer-tree) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 14px;
+  height: clamp(560px, calc(100vh - 300px), 820px);
+  min-height: 0;
+}
+
+/* ---- 左栏：项目树面板 ---- */
+.dfw-explorer-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dbe5ef;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdfe 100%);
+  box-shadow: var(--shadow-sm), 0 22px 44px -34px rgba(16, 48, 78, 0.38);
+}
+
+.dfw-explorer-panehead {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 14px 10px 17px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f6f9fb 100%);
+}
+
+.dfw-explorer-panehead > div {
+  min-width: 0;
+}
+
+.dfw-explorer-panehead .dfw-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+  color: #7b90a6;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.dfw-explorer-panehead .dfw-card-eyebrow > svg {
+  flex: none;
+  color: #0f766e;
+}
+
+.dfw-explorer-panehead h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.dfw-explorer-total {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
+  padding: 4px 9px 4px;
+  border: 1px solid #e2ebf3;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #5f768e;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 1px 1px rgba(16, 36, 58, 0.03);
+}
+
+/* 搜索区与头部共用同一块浅灰底，视觉上合为一个「面板头」 */
+.dfw-explorer-filter {
+  flex: none;
+  padding: 0 14px 11px 14px;
+  background: #f6f9fb;
+  border-bottom: 1px solid #e9eff5;
+}
+
+.dfw-explorer-search.dfw-searchbox {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d9e3ed;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 36, 58, 0.03);
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.dfw-explorer-search.dfw-searchbox:hover {
+  border-color: #c3d3e2;
+}
+
+.dfw-explorer-search.dfw-searchbox:focus-within {
+  border-color: #67b8b2;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.dfw-explorer-search.dfw-searchbox > svg {
+  flex: none;
+  color: #8fa2b6;
+}
+
+.dfw-explorer-search.dfw-searchbox input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #223b54;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.dfw-explorer-search.dfw-searchbox input::placeholder {
+  color: #9aacbe;
+}
+
+/* 树滚动区 */
+.dfw-tree.dfw-tree-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 8px 8px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cdd9e5 transparent;
+}
+
+.dfw-tree-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dfw-tree-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: #cfdae6;
+  background-clip: padding-box;
+}
+
+.dfw-tree-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b4c4d4;
+  background-clip: padding-box;
+}
+
+.dfw-tree-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 面板脚注 */
+.dfw-explorer-foot {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 9px 14px 10px 15px;
+  border-top: 1px solid #eef3f8;
+  background: #fafcfd;
+  color: #8597aa;
+  font-size: 9.5px;
+  line-height: 1.65;
+}
+
+.dfw-explorer-foot > svg {
+  flex: none;
+  margin-top: 2px;
+  color: #9bacc0;
+}
+
+.dfw-explorer-foot > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---- 右栏：详情容器 ---- */
+.dfw-explorer-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dfw-explorer-blank.dfw-card {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0;
+  border: 1px dashed #cfdbe7;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdfe 100%);
+  box-shadow: none;
+}
+
+.dfw-explorer-blank .dfw-empty {
+  width: 100%;
+  padding: 36px 24px;
+}
+
+/* ==========================================================================
+   2. 项目树 · 分组 / 项目行 / 任务行 / 状态
+   ========================================================================== */
+
+.dfw-tree-group {
+  min-width: 0;
+}
+
+.dfw-tree-group.is-archived {
+  min-width: 0;
+}
+
+.dfw-tree-group.dfw-tree-active {
+  padding-bottom: 2px;
+}
+
+/* 顶层归档分组 */
+.dfw-tree-group.dfw-tree-archive-group {
+  margin-top: 8px;
+}
+.dfw-tree-group.is-archived.dfw-tree-archive-group {
+  padding-bottom: 2px;
+}
+
+.dfw-tree-sectionlabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 2px 5px;
+  padding: 9px 8px 6px 10px;
+  border-top: 1px dashed #d9e3ed;
+  color: #7b90a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.dfw-tree-sectionlabel > svg {
+  flex: none;
+  color: #8fa2b6;
+}
+
+.dfw-tree-sectionlabel > em {
+  margin-left: 1px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(16, 36, 58, 0.06);
+  color: #5f768e;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* ---- 项目行：chev 22 + main 1fr + icon 28 ---- */
+.dfw-tree-project {
+  min-width: 0;
+  margin: 1px 0;
+}
+
+.dfw-tree-project-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 5px 3px 4px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  transition: background 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.dfw-tree-project-row:hover {
+  background: #f2f6fa;
+}
+
+.dfw-tree-chev {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: #93a6ba;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.dfw-tree-chev:hover {
+  background: rgba(16, 36, 58, 0.065);
+  color: #33506b;
+}
+
+.dfw-tree-chev > svg {
+  flex: none;
+}
+
+/* 展开态：箭头加深，和下方出现任务分支形成呼应 */
+.dfw-tree-project[data-expanded="true"] .dfw-tree-chev {
+  color: #587591;
+}
+
+.dfw-tree-project-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 4px 4px 3px;
+  border-radius: 9px;
+  text-align: left;
+  color: inherit;
+}
+
+.dfw-tree-project-mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  background: color-mix(in srgb, var(--pc, #0f766e) 13%, #ffffff);
+  color: var(--pc, #0f766e);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(16, 36, 58, 0.07), 0 1px 2px rgba(16, 36, 58, 0.06);
+  transition: box-shadow 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.dfw-tree-project-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfw-tree-project-name {
+  overflow: hidden;
+  color: #223b54;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.16s var(--ease);
+}
+
+.dfw-tree-project-sub {
+  overflow: hidden;
+  color: #8a9cb0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dfw-tree-project-row > .dfw-tree-iconbtn {
+  justify-self: center;
+}
+
+/* 选中项目：青绿浅染 + 1px 描边 + 左侧 3px 色条（项目自身颜色） */
+.dfw-tree-project.is-selected > .dfw-tree-project-row {
+  border-color: rgba(15, 118, 110, 0.3);
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.135) 0%, rgba(15, 118, 110, 0.045) 100%);
+  box-shadow: 0 8px 18px -12px rgba(15, 118, 110, 0.5);
+}
+
+.dfw-tree-project.is-selected > .dfw-tree-project-row::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--pc, #0f766e);
+  pointer-events: none;
+}
+
+.dfw-tree-project.is-selected > .dfw-tree-project-row:hover {
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.17) 0%, rgba(15, 118, 110, 0.065) 100%);
+}
+
+.dfw-tree-project.is-selected .dfw-tree-project-name {
+  color: #0b4a50;
+  font-weight: 650;
+}
+
+.dfw-tree-project.is-selected .dfw-tree-project-sub {
+  color: #3f7f82;
+}
+
+.dfw-tree-project.is-selected .dfw-tree-chev {
+  color: #0f766e;
+}
+
+.dfw-tree-project.is-selected .dfw-tree-project-mark {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.22), 0 2px 5px -1px rgba(16, 36, 58, 0.18);
+}
+
+.dfw-tree-project.is-selected .dfw-tree-iconbtn {
+  color: #34767a;
+}
+
+/* 归档项目（含被选中的归档项目） */
+.dfw-tree-project.is-archived > .dfw-tree-project-row:hover {
+  background: #f5f7fa;
+}
+
+.dfw-tree-project.is-archived .dfw-tree-project-mark {
+  background: #f3f6f9;
+  color: #8196ab;
+  box-shadow: 0 0 0 1px #e3e9f0;
+}
+
+.dfw-tree-project.is-archived .dfw-tree-project-name {
+  color: #47607a;
+  font-weight: 550;
+}
+
+.dfw-tree-project.is-archived .dfw-tree-project-sub {
+  color: #94a5b7;
+}
+
+.dfw-tree-project.is-archived .dfw-tree-chev {
+  color: #a3b2c2;
+}
+
+.dfw-tree-project.is-archived .dfw-tree-iconbtn {
+  color: #93a6ba;
+}
+
+.dfw-tree-project.is-archived.is-selected > .dfw-tree-project-row {
+  border-color: rgba(15, 118, 110, 0.28);
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.11) 0%, rgba(15, 118, 110, 0.035) 100%);
+  box-shadow: 0 8px 18px -12px rgba(15, 118, 110, 0.36);
+}
+
+.dfw-tree-project.is-archived.is-selected .dfw-tree-project-name {
+  color: #0b4a50;
+  font-weight: 650;
+}
+
+.dfw-tree-project.is-archived.is-selected .dfw-tree-chev {
+  color: #0f766e;
+}
+
+.dfw-tree-project.is-archived.is-selected .dfw-tree-project-mark {
+  background: #ffffff;
+  color: #64798f;
+  box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.2), 0 2px 5px -1px rgba(16, 36, 58, 0.16);
+}
+
+/* ---- 项目展开后的任务分支（左侧引导线） ---- */
+.dfw-tree-branch {
+  position: relative;
+  margin: 1px 0 5px 17px;
+  padding: 3px 0 0 7px;
+  border-left: 1px solid #e3eaf1;
+}
+
+.dfw-tree-groupbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 27px;
+  padding: 4px 7px 4px 5px;
+  border-radius: 8px;
+  color: #64798f;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-align: left;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.dfw-tree-groupbar:hover {
+  background: #eef3f8;
+  color: #294963;
+}
+
+.dfw-tree-groupbar > svg {
+  flex: none;
+  color: #93a6ba;
+  transition: color 0.15s var(--ease);
+}
+
+.dfw-tree-groupbar:hover > svg {
+  color: #5c7690;
+}
+
+.dfw-tree-groupbar > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfw-tree-groupbar > em {
+  flex: none;
+  padding: 0 5px;
+  min-width: 17px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 99px;
+  background: rgba(16, 36, 58, 0.06);
+  color: #5f768e;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 650;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* 「N 运行中」实时徽标（小圆点呼吸） */
+.dfw-tree-live {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 7px 2px 6px;
+  border-radius: 99px;
+  background: #e7f7f3;
+  color: #0d6a64;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.dfw-tree-live::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #14b8a6;
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.16);
+  pointer-events: none;
+  animation: dfw-tree-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes dfw-tree-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.18);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.04);
+  }
+}
+
+.dfw-tree-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 1px 0 3px;
+}
+
+/* 每个项目内的「已归档任务」子分组 */
+.dfw-tree-archivedtasks,
+.dfw-tree-group.is-archived.dfw-tree-archivedtasks {
+  margin-top: 3px;
+  padding-top: 2px;
+  border-top: 1px dashed #e2e9f0;
+}
+
+.dfw-tree-archivedtasks > .dfw-tree-groupbar {
+  margin-top: 2px;
+  color: #8197ad;
+}
+
+.dfw-tree-archivedtasks > .dfw-tree-groupbar > svg {
+  color: #a3b2c2;
+}
+
+.dfw-tree-archivedtasks > .dfw-tree-groupbar > em {
+  background: rgba(16, 36, 58, 0.05);
+  color: #7c91a7;
+}
+
+.dfw-tree-archivedtasks > .dfw-tree-tasks {
+  padding-bottom: 2px;
+}
+
+/* ---- 任务行 ---- */
+.dfw-tree-task {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.dfw-tree-task:hover {
+  background: #f4f8fb;
+}
+
+.dfw-tree-task-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 6px 2px 6px 8px;
+  border-radius: 9px;
+  text-align: left;
+  color: inherit;
+}
+
+.dfw-tree-task-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.dfw-tree-task-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfw-tree-task-name {
+  display: block;
+  overflow: hidden;
+  color: #2f4a64;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.002em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease);
+}
+
+.dfw-tree-task-name > em {
+  margin-left: 2px;
+  color: #9aacbe;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.dfw-tree-task:hover .dfw-tree-task-name {
+  color: #18324b;
+}
+
+.dfw-tree-task-sub {
+  display: block;
+  overflow: hidden;
+  color: #8a9cb0;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dfw-tree-task-acts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 3px 0 0;
+  opacity: 0.72;
+  transition: opacity 0.15s var(--ease);
+}
+
+.dfw-tree-task:hover .dfw-tree-task-acts,
+.dfw-tree-task:focus-within .dfw-tree-task-acts {
+  opacity: 1;
+}
+
+/* 树内小图标按钮 */
+.dfw-tree-iconbtn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: #93a6ba;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.dfw-tree-iconbtn > svg {
+  flex: none;
+}
+
+.dfw-tree-iconbtn:hover {
+  background: #e9f1f8;
+  color: #33506b;
+}
+
+.dfw-tree-iconbtn[data-action="task-archive"]:hover,
+.dfw-tree-iconbtn[data-action="project-archive-prepare"]:hover {
+  background: #fff3e1;
+  color: #b45309;
+}
+
+.dfw-tree-iconbtn[data-action="task-restore"]:hover,
+.dfw-tree-iconbtn[data-action="project-restore-prepare"]:hover {
+  background: #e4f5ef;
+  color: #0f766e;
+}
+
+.dfw-tree-iconbtn[data-action="project-edit"]:hover {
+  background: #e9f1f8;
+  color: #2457d6;
+}
+
+/* 选中项目内的小图标保持可读的深青色调，hover 仍用功能色 */
+.dfw-tree-project.is-selected .dfw-tree-iconbtn:hover {
+  color: #2457d6;
+}
+
+.dfw-tree-project.is-selected .dfw-tree-iconbtn[data-action="project-restore-prepare"]:hover {
+  color: #0f766e;
+}
+
+.dfw-tree-project.is-selected .dfw-tree-iconbtn[data-action="project-edit"]:hover {
+  color: #2457d6;
+}
+
+/* 已归档任务行 */
+.dfw-tree-task.is-archived {
+  background: transparent;
+}
+
+.dfw-tree-task.is-archived .dfw-tree-task-dot {
+  opacity: 0.5;
+}
+
+.dfw-tree-task.is-archived .dfw-tree-task-name {
+  color: #5a7189;
+  font-weight: 550;
+}
+
+.dfw-tree-task.is-archived .dfw-tree-task-name > em {
+  color: #a3b3c4;
+}
+
+.dfw-tree-task.is-archived .dfw-tree-task-sub {
+  color: #97a8b9;
+}
+
+.dfw-tree-task.is-archived:hover {
+  background: #f5f7fa;
+}
+
+.dfw-tree-task.is-archived:hover .dfw-tree-task-name {
+  color: #3d5872;
+}
+
+.dfw-tree-task.is-archived .dfw-tree-iconbtn[data-action="task-restore"] {
+  color: #3f918b;
+}
+
+.dfw-tree-task.is-archived .dfw-tree-iconbtn[data-action="task-restore"]:hover {
+  background: #e4f5ef;
+  color: #0f766e;
+}
+
+/* 对比台正在引用的任务：蓝色柔底 + 圆点外环，归档后不强提示 */
+.dfw-tree-task.is-compared {
+  border-color: rgba(36, 87, 214, 0.14);
+  background: #f2f7ff;
+}
+
+.dfw-tree-task.is-compared:hover {
+  background: #eaf3ff;
+}
+
+.dfw-tree-task.is-compared .dfw-tree-task-dot {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(36, 87, 214, 0.32);
+}
+
+.dfw-tree-task.is-compared .dfw-tree-task-name {
+  color: #1b3f7f;
+}
+
+.dfw-tree-task.is-compared.is-archived {
+  border-color: transparent;
+  background: transparent;
+}
+
+.dfw-tree-task.is-compared.is-archived:hover {
+  background: #f5f7fa;
+}
+
+.dfw-tree-task.is-compared.is-archived .dfw-tree-task-dot {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(36, 87, 214, 0.18);
+  opacity: 0.7;
+}
+
+.dfw-tree-task.is-compared.is-archived .dfw-tree-task-name {
+  color: #5a7189;
+}
+
+/* 空提示 / 整树空态 */
+.dfw-tree-emptyhint {
+  margin: 2px 2px 6px 4px;
+  padding: 7px 9px 8px;
+  border: 1px dashed #e2e9f0;
+  border-radius: 9px;
+  background: #fbfcfd;
+  color: #93a6ba;
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+.dfw-tree-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 42px 20px 36px;
+  color: #8a9cb0;
+  font-size: 10.5px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.dfw-tree-empty > svg {
+  flex: none;
+  color: #a7b7c7;
+}
+
+.dfw-tree-empty > span {
+  max-width: 21em;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   3. 右栏 · 项目工作区
+   ========================================================================== */
+
+.dfw-project-workspace {
+  position: relative;
+  flex: 1 1 auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d9e3ed;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #fdfefe 100%);
+  box-shadow: var(--shadow-sm), 0 22px 44px -34px rgba(16, 48, 78, 0.32);
+  scrollbar-width: thin;
+  scrollbar-color: #cdd9e5 transparent;
+}
+
+.dfw-project-workspace::-webkit-scrollbar {
+  width: 9px;
+}
+
+.dfw-project-workspace::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: #cfdae6;
+  background-clip: padding-box;
+}
+
+.dfw-project-workspace::-webkit-scrollbar-thumb:hover {
+  background: #b4c4d4;
+  background-clip: padding-box;
+}
+
+.dfw-project-workspace::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dfw-project-workspace.is-archived {
+  border-color: #dfe5ec;
+  background: linear-gradient(180deg, #fefefe 0%, #fbfcfd 100%);
+}
+
+/* ---- 工作区头部：项目身份 + 操作 ---- */
+.dfw-ws-head {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 19px 20px 16px 24px;
+  border-bottom: 1px solid #edf2f6;
+  background:
+    linear-gradient(135deg, var(--pc-soft, rgba(15, 118, 110, 0.08)) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #ffffff 0%, #fbfdfe 100%);
+  overflow: hidden;
+}
+
+.dfw-ws-head::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--pc, #0f766e) 0%, var(--pc, #0f766e) 45%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.dfw-project-workspace.is-archived .dfw-ws-head {
+  background:
+    linear-gradient(135deg, rgba(100, 119, 141, 0.1) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+}
+
+.dfw-project-workspace.is-archived .dfw-ws-head::before {
+  background: linear-gradient(180deg, #9db0c2 0%, rgba(157, 176, 194, 0) 100%);
+}
+
+.dfw-ws-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.dfw-ws-mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #ffffff;
+  background: color-mix(in srgb, var(--pc, #0f766e) 13%, #ffffff);
+  color: var(--pc, #0f766e);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(16, 36, 58, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 10px 18px -10px rgba(16, 36, 58, 0.28);
+}
+
+.dfw-project-workspace.is-archived .dfw-ws-mark {
+  background: #f1f5f9;
+  color: #7b90a6;
+  box-shadow: 0 0 0 1px #e1e8ef;
+}
+
+.dfw-ws-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfw-ws-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+  color: #6f879c;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.dfw-ws-kicker > svg {
+  flex: none;
+  color: #0f766e;
+}
+
+.dfw-project-workspace.is-archived .dfw-ws-kicker > svg {
+  color: #8197ad;
+}
+
+.dfw-ws-title h2 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+}
+
+.dfw-ws-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  min-width: 0;
+}
+
+.dfw-ws-short {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(16, 36, 58, 0.055);
+  color: #4d6782;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfw-ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.dfw-ws-actions .dfw-btn {
+  flex: none;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.dfw-ws-actions .dfw-btn > svg {
+  flex: none;
+}
+
+.dfw-ws-actions .dfw-btn-ghost {
+  border-color: #d7e1eb;
+  background: #ffffff;
+  color: #33506b;
+}
+
+.dfw-ws-actions .dfw-btn-ghost:hover {
+  border-color: #c2d2e0;
+  background: #f7fafc;
+  color: #1d3b57;
+}
+
+.dfw-ws-actions .dfw-btn-soft-amber:hover {
+  background: #fff3e1;
+}
+
+/* ---- 工作区提示条：归档 / 阻塞 / 可归档 ---- */
+.dfw-ws-notice {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 20px 0;
+  padding: 9px 12px;
+  border: 1px solid #e4ebf2;
+  border-radius: 11px;
+  background: #f8fafc;
+  color: #587189;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.dfw-ws-notice > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.dfw-ws-notice > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dfw-ws-notice.is-archived {
+  border-color: #e0e6ed;
+  background: #f6f8fa;
+  color: #5b7086;
+}
+
+.dfw-ws-notice.is-archived > svg {
+  color: #8197ad;
+}
+
+.dfw-ws-notice.is-warn {
+  border-color: #f3dfc2;
+  background: #fff9f0;
+  color: #8a5a16;
+}
+
+.dfw-ws-notice.is-warn > svg {
+  color: #c27a1a;
+}
+
+.dfw-ws-notice.is-ready {
+  border-color: #cfe9e2;
+  background: #f2fbf8;
+  color: #1d6a60;
+}
+
+.dfw-ws-notice.is-ready > svg {
+  color: #0f9a83;
+}
+
+/* ---- 描述 ---- */
+.dfw-ws-desc {
+  flex: none;
+  margin: 10px 20px 0;
+  color: #5b7289;
+  font-size: 11.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* ---- 5 个统计格 ---- */
+.dfw-ws-stats {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 13px 20px 0;
+}
+
+.dfw-ws-stat {
+  position: relative;
+  min-width: 0;
+  padding: 10px 12px 9px;
+  border: 1px solid #e6edf4;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcfe 100%);
+  box-shadow: 0 1px 2px rgba(16, 36, 58, 0.025);
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.dfw-ws-stat:hover {
+  border-color: #d5e2ed;
+  box-shadow: 0 6px 14px -10px rgba(16, 36, 58, 0.22);
+}
+
+.dfw-ws-stat > strong {
+  display: block;
+  color: #143a52;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dfw-ws-stat > span {
+  display: block;
+  margin-top: 4px;
+  color: #7e92a7;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfw-ws-stat > em {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #f1f6fa;
+  color: #7d95ad;
+  font-style: normal;
+  pointer-events: none;
+  transition: color 0.16s var(--ease), background 0.16s var(--ease);
+}
+
+.dfw-ws-stat > em > svg {
+  flex: none;
+}
+
+.dfw-ws-stat:hover > em {
+  background: #e9f4f4;
+  color: #0f766e;
+}
+
+/* ---- 两栏卡片区 ---- */
+.dfw-ws-grid {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(264px, 300px);
+  gap: 12px;
+  align-items: start;
+  margin-top: 13px;
+  padding-bottom: 20px;
+}
+
+.dfw-ws-grid > .dfw-ws-card {
+  margin: 0;
+}
+
+.dfw-ws-card {
+  min-width: 0;
+  padding: 13px 14px 12px;
+  border: 1px solid #e4ebf2;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 36, 58, 0.025);
+}
+
+.dfw-ws-tasks {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dfw-ws-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid #eef3f7;
+}
+
+.dfw-ws-card-head > div {
+  min-width: 0;
+}
+
+.dfw-ws-card-head .dfw-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  color: #7b90a6;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+.dfw-ws-card-head .dfw-card-eyebrow > svg {
+  flex: none;
+  color: #0f766e;
+}
+
+.dfw-ws-card-head h3 {
+  margin: 0;
+  color: #1b344d;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+}
+
+.dfw-ws-card-head .dfw-textlink {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  color: #2e6f8f;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.dfw-ws-card-head .dfw-textlink > svg {
+  flex: none;
+  transition: transform 0.16s var(--ease);
+}
+
+.dfw-ws-card-head .dfw-textlink:hover {
+  background: #f0f6fb;
+  color: #1f5e8a;
+}
+
+.dfw-ws-card-head .dfw-textlink:hover > svg {
+  transform: translateX(2px);
+}
+
+/* ---- 任务列表行 ---- */
+.dfw-ws-tasklist {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dfw-ws-task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px 6px 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.dfw-ws-task:hover {
+  border-color: #e6eef5;
+  background: #f6f9fc;
+}
+
+.dfw-ws-task-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(16, 36, 58, 0.05);
+}
+
+.dfw-ws-task-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfw-ws-task-main > strong {
+  display: block;
+  overflow: hidden;
+  color: #27445f;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease);
+}
+
+.dfw-ws-task:hover .dfw-ws-task-main > strong {
+  color: #0f4d55;
+}
+
+.dfw-ws-task-main > em {
+  display: block;
+  overflow: hidden;
+  color: #8b9eb2;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dfw-ws-task-state {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border: 1px solid var(--tone-line, #e3eaf1);
+  border-radius: 99px;
+  background: var(--tone-soft, #f7f9fb);
+  color: var(--tone, #5c7289);
+  font-size: 8.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.dfw-ws-task > svg {
+  flex: none;
+  color: #a3b3c4;
+  transition: color 0.15s var(--ease), transform 0.16s var(--ease);
+}
+
+.dfw-ws-task:hover > svg {
+  color: #1f6f78;
+  transform: translateX(2px);
+}
+
+/* ---- 右侧小卡：待投计划 / 最近结论与备忘 ---- */
+.dfw-ws-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dfw-ws-side > .dfw-ws-card {
+  padding: 12px 13px 12px;
+}
+
+.dfw-ws-minilist {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.dfw-ws-mini {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 5px 6px 4px;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  transition: background 0.15s var(--ease);
+}
+
+.dfw-ws-mini:hover {
+  background: #f4f8fb;
+}
+
+.dfw-ws-mini-ic {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: var(--tone-soft, #f1f5f9);
+  color: var(--tone, #7b93aa);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.dfw-ws-mini-ic > svg {
+  flex: none;
+}
+
+.dfw-ws-mini:hover .dfw-ws-mini-ic {
+  background: #e8f3f3;
+  color: #0f766e;
+}
+
+.dfw-ws-mini > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dfw-ws-mini strong {
+  display: block;
+  overflow: hidden;
+  color: #2b4762;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease);
+}
+
+.dfw-ws-mini:hover strong {
+  color: #0f4d55;
+}
+
+.dfw-ws-mini em {
+  display: block;
+  overflow: hidden;
+  color: #8b9eb2;
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空态（任务卡 / 小卡） */
+.dfw-ws-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 132px;
+  padding: 20px 16px;
+  color: #8b9eb2;
+  font-size: 10px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.dfw-ws-empty > svg {
+  flex: none;
+  color: #a7b7c7;
+}
+
+.dfw-ws-empty > span {
+  max-width: 24em;
+  overflow-wrap: anywhere;
+}
+
+.dfw-ws-empty.dfw-ws-empty-sm {
+  min-height: 86px;
+  padding: 14px 10px;
+  gap: 4px;
+}
+
+.dfw-ws-empty.dfw-ws-empty-sm > svg {
+  color: #9fb3c6;
+}
+
+/* 「还有 N 个任务」 */
+.dfw-ws-more {
+  margin-top: 7px;
+  padding: 7px 9px 8px;
+  border-top: 1px dashed #e5ecf3;
+  color: #8396aa;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ==========================================================================
+   4. 归档规则提示卡（沿用 04 的 .dfw-project-rulecard，仅微调衔接）
+   ========================================================================== */
+
+.dfw-view-projects .dfw-project-rulecard {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border-color: #e6edf4;
+  color: #64798f;
+}
+
+.dfw-view-projects .dfw-project-rulecard > div {
+  min-width: 0;
+}
+
+.dfw-view-projects .dfw-project-rulecard strong {
+  color: #2f506e;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.dfw-view-projects .dfw-project-rulecard span {
+  overflow-wrap: anywhere;
+}
+
+.dfw-view-projects .dfw-project-rulecard > svg {
+  color: #7f96ad;
+}
+
+/* ==========================================================================
+   5. 任务台账补充：归档 / 恢复动作、归档行、对比陈列、五页签分段器
+   ========================================================================== */
+
+/* 行尾给「归档/恢复 + 打开」两个 28px 图标留出空间：30px → 62px */
+.dfw-task-thead,
+.dfw-task-row {
+  grid-template-columns: 34px minmax(150px, 1.9fr) 140px minmax(150px, 1.35fr) minmax(124px, 1.05fr) 62px;
+}
+
+.dfw-task-row {
+  align-items: center;
+}
+
+.dfw-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dfw-row-act {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #8fa2b6;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.dfw-row-act > svg {
+  flex: none;
+}
+
+.dfw-row-act:hover {
+  background: #eef4fa;
+  color: #33506b;
+}
+
+.dfw-row-act.dfw-row-archive:hover {
+  background: #fff3e1;
+  color: #b45309;
+}
+
+.dfw-row-act.dfw-row-restore:hover {
+  background: #e4f5ef;
+  color: #0f766e;
+}
+
+/* 已归档任务行：更静的底色 + 灰色侧标，不再吸引运行态注意 */
+.dfw-task-row.is-archived {
+  background: linear-gradient(90deg, #fbfcfe 0%, #f8fafc 100%);
+}
+
+.dfw-task-row.is-archived:hover {
+  background: linear-gradient(90deg, #f7fafd 0%, #f2f6fa 100%);
+}
+
+.dfw-task-row.is-archived::before {
+  background: #d7e1eb;
+}
+
+.dfw-task-row.is-archived .dfw-task-name {
+  color: #405a74;
+  font-weight: 550;
+}
+
+.dfw-task-row.is-archived .dfw-row-open {
+  color: #9aacbe;
+}
+
+.dfw-task-row.is-archived .dfw-row-open:hover {
+  color: #2457d6;
+}
+
+/* 归档占位「勾选框」：虚线灰框 + 归档图标，不可点击 */
+.dfw-check.dfw-check-archived {
+  border: 1px dashed #c8d5e2;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #7d93a9;
+  cursor: default;
+}
+
+.dfw-check.dfw-check-archived:hover {
+  border-color: #c8d5e2;
+  background: #f1f5f9;
+  color: #7d93a9;
+  box-shadow: none;
+  transform: none;
+}
+
+.dfw-check.dfw-check-archived > svg {
+  flex: none;
+}
+
+/* 标题旁的「已归档」小药丸 */
+.dfw-arch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 19px;
+  padding: 0 7px 0 6px;
+  border: 1px dashed #cdd9e5;
+  border-radius: 99px;
+  background: #f5f8fb;
+  color: #6c8299;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 650;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.dfw-arch-pill > svg {
+  flex: none;
+  color: #8fa2b6;
+}
+
+/* 归档备注 */
+.dfw-task-archnote {
+  display: inline-block;
+  max-width: 100%;
+  padding-left: 7px;
+  border-left: 1px solid #d5e0ea;
+  color: #7b90a6;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.dfw-task-archnote > svg {
+  flex: none;
+  margin-right: 3px;
+  vertical-align: -2px;
+  color: #93a6ba;
+}
+
+/* 五页签分段器（全部 / 运行中 / 待关注 / 已结束 / 已归档）：单行不折行，窄屏内部横滑 */
+.dfw-view-tasks .dfw-task-toolbar .dfw-segment {
+  flex-wrap: nowrap;
+  flex: 0 1 auto;
+  max-width: 100%;
+  margin: -3px;
+  padding: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dfw-view-tasks .dfw-task-toolbar .dfw-segment::-webkit-scrollbar {
+  display: none;
+}
+
+.dfw-view-tasks .dfw-task-toolbar .dfw-segment-btn {
+  flex: none;
+  gap: 4px;
+  padding: 5px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dfw-view-tasks .dfw-task-toolbar .dfw-segment-btn > span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   6. 动效降级
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dfw-tree-live::before {
+    animation: none;
+  }
+
+  .dfw-ws-card-head .dfw-textlink > svg,
+  .dfw-ws-task > svg {
+    transition: none;
+  }
+
+  .dfw-ws-card-head .dfw-textlink:hover > svg,
+  .dfw-ws-task:hover > svg {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   7. 响应式
+   ========================================================================== */
+
+/* ---- 7.1 项目 Explorer：逐步收窄 / 980 以下上下堆叠 ---- */
+@media (max-width: 1240px) {
+  .dfw-view-projects {
+    --dfw-explorer-tree: 284px;
+  }
+
+  .dfw-explorer {
+    gap: 12px;
+  }
+
+  .dfw-ws-head {
+    padding: 17px 16px 15px 21px;
+  }
+
+  .dfw-ws-notice,
+  .dfw-ws-desc,
+  .dfw-ws-stats,
+  .dfw-ws-grid {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .dfw-ws-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(248px, 280px);
+  }
+
+  .dfw-ws-actions .dfw-btn {
+    gap: 3px;
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 1160px) {
+  .dfw-ws-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .dfw-ws-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dfw-ws-side > .dfw-ws-card {
+    height: 100%;
+  }
+
+  .dfw-ws-tasks .dfw-ws-empty {
+    min-height: 108px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .dfw-view-projects {
+    --dfw-explorer-tree: 264px;
+  }
+
+  .dfw-explorer-panehead {
+    padding: 13px 12px 9px 14px;
+  }
+
+  .dfw-explorer-panehead h2 {
+    font-size: 17.5px;
+  }
+
+  .dfw-explorer-filter {
+    padding: 0 12px 10px 12px;
+  }
+
+  .dfw-tree.dfw-tree-scroll {
+    padding: 7px 6px 10px;
+  }
+
+  .dfw-tree-branch {
+    margin-left: 13px;
+    padding-left: 6px;
+  }
+
+  .dfw-explorer-foot {
+    padding: 8px 12px 9px 13px;
+    font-size: 9px;
+  }
+
+  .dfw-ws-head {
+    gap: 10px 12px;
+    padding: 15px 14px 13px 18px;
+  }
+
+  .dfw-ws-identity {
+    gap: 10px;
+  }
+
+  .dfw-ws-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 11.5px;
+  }
+
+  .dfw-ws-title h2 {
+    font-size: 22px;
+  }
+
+  .dfw-ws-actions {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .dfw-ws-actions .dfw-btn {
+    gap: 3px;
+    padding: 6px 7px;
+    font-size: 10.5px;
+  }
+
+  .dfw-ws-actions .dfw-btn > svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .dfw-ws-notice,
+  .dfw-ws-desc,
+  .dfw-ws-stats,
+  .dfw-ws-grid {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+
+  .dfw-ws-grid {
+    padding-bottom: 14px;
+  }
+}
+
+/* 980 以下：树在上、工作区在下，整页自然滚动；树面板保留内部滚动 */
+@media (max-width: 980px) {
+  .dfw-explorer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 12px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .dfw-explorer-pane {
+    height: 430px;
+    max-height: 430px;
+  }
+
+  .dfw-explorer-detail {
+    display: block;
+    min-height: 0;
+  }
+
+  .dfw-project-workspace {
+    flex: none;
+    overflow: visible;
+    align-self: auto;
+  }
+
+  .dfw-explorer-blank.dfw-card {
+    flex: none;
+    min-height: 300px;
+  }
+
+  .dfw-ws-head {
+    gap: 12px 16px;
+    padding: 18px 20px 15px 22px;
+  }
+
+  .dfw-ws-identity {
+    gap: 13px;
+  }
+
+  .dfw-ws-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+
+  .dfw-ws-title h2 {
+    font-size: 24px;
+  }
+
+  .dfw-ws-actions {
+    gap: 5px;
+  }
+
+  .dfw-ws-actions .dfw-btn {
+    gap: 4px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .dfw-ws-actions .dfw-btn > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .dfw-ws-notice,
+  .dfw-ws-desc,
+  .dfw-ws-stats,
+  .dfw-ws-grid {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .dfw-ws-grid {
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dfw-view-projects {
+    padding-top: 18px;
+    padding-bottom: 24px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .dfw-view-projects .dfw-pagehead {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  .dfw-view-projects .dfw-pagehead .dfw-pagehead-actions {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+
+  .dfw-explorer-pane {
+    height: 410px;
+    max-height: 410px;
+  }
+
+  .dfw-ws-head {
+    gap: 11px 12px;
+    padding: 15px 14px 13px 18px;
+  }
+
+  .dfw-ws-identity {
+    gap: 10px;
+  }
+
+  .dfw-ws-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 11.5px;
+  }
+
+  .dfw-ws-title h2 {
+    font-size: 21px;
+  }
+
+  .dfw-ws-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 4px;
+    padding-top: 0;
+  }
+
+  .dfw-ws-actions .dfw-btn {
+    gap: 4px;
+    padding: 6px 9px;
+    font-size: 10.5px;
+  }
+
+  .dfw-ws-actions .dfw-btn > svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .dfw-ws-notice,
+  .dfw-ws-desc,
+  .dfw-ws-stats,
+  .dfw-ws-grid {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .dfw-ws-stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .dfw-ws-stat {
+    grid-column: span 2;
+    padding: 9px 10px 8px;
+    border-radius: 11px;
+  }
+
+  .dfw-ws-stat:nth-child(4),
+  .dfw-ws-stat:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .dfw-ws-stat > strong {
+    font-size: 18px;
+  }
+
+  .dfw-ws-stat > span {
+    font-size: 9px;
+  }
+
+  .dfw-ws-stat > em {
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+
+  .dfw-ws-stat > em > svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .dfw-ws-card {
+    padding: 12px 12px 11px;
+    border-radius: 13px;
+  }
+
+  .dfw-ws-grid {
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .dfw-ws-side {
+    gap: 10px;
+  }
+
+  .dfw-ws-more {
+    font-size: 9px;
+  }
+
+  .dfw-view-projects .dfw-project-rulecard {
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-size: 9.5px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 600px) {
+  .dfw-explorer-pane {
+    height: 390px;
+    max-height: 390px;
+  }
+
+  .dfw-ws-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dfw-ws-side > .dfw-ws-card {
+    height: auto;
+  }
+
+  .dfw-ws-task {
+    gap: 6px;
+    padding: 6px 6px 6px 5px;
+  }
+
+  .dfw-ws-task-state {
+    padding: 2px 6px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dfw-view-projects {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .dfw-view-projects .dfw-pagehead h1 {
+    font-size: 24px;
+  }
+
+  .dfw-view-projects .dfw-pagehead .dfw-pagesub {
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+
+  .dfw-explorer-pane {
+    height: 370px;
+    max-height: 370px;
+  }
+
+  .dfw-tree.dfw-tree-scroll {
+    padding: 6px 5px 10px;
+  }
+
+  .dfw-tree-project-row {
+    grid-template-columns: 20px minmax(0, 1fr) 26px;
+    padding: 3px 4px 3px 3px;
+  }
+
+  .dfw-tree-chev {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dfw-tree-branch {
+    margin-left: 12px;
+    padding-left: 5px;
+  }
+
+  .dfw-tree-project-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 9px;
+  }
+
+  .dfw-tree-project-name {
+    font-size: 11.5px;
+  }
+
+  .dfw-tree-task-main {
+    gap: 6px;
+    padding: 6px 2px 6px 6px;
+  }
+
+  .dfw-ws-head {
+    padding: 14px 12px 12px 15px;
+  }
+
+  .dfw-ws-identity {
+    gap: 9px;
+  }
+
+  .dfw-ws-title h2 {
+    font-size: 20px;
+  }
+
+  .dfw-ws-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 10.5px;
+  }
+
+  .dfw-ws-kicker {
+    font-size: 8px;
+    letter-spacing: 0.07em;
+  }
+
+  .dfw-ws-desc {
+    font-size: 11px;
+  }
+
+  .dfw-ws-notice {
+    padding: 8px 10px;
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .dfw-ws-task-main > strong {
+    font-size: 10.5px;
+  }
+
+  .dfw-ws-card-head h3 {
+    font-size: 12.5px;
+  }
+
+  .dfw-ws-card-head .dfw-card-eyebrow {
+    font-size: 8px;
+  }
+}
+
+/* ---- 7.2 任务台账：与 03-tasks.css 的断点同步，并为行尾双图标重排 ---- */
+@media (max-width: 1420px) {
+  .dfw-task-thead,
+  .dfw-task-row {
+    grid-template-columns: 30px minmax(140px, 1.75fr) 130px minmax(140px, 1.25fr) minmax(112px, 0.95fr) 60px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .dfw-task-thead {
+    grid-template-columns: 28px minmax(130px, 1.6fr) 120px minmax(112px, 0.95fr) 58px;
+  }
+
+  .dfw-task-row {
+    grid-template-columns: 28px minmax(130px, 1.6fr) 120px minmax(130px, 1.2fr) minmax(112px, 0.95fr) 58px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dfw-task-thead {
+    grid-template-columns: 26px minmax(0, 1fr) 24px;
+  }
+
+  .dfw-task-row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+  }
+
+  .dfw-task-row .dfw-row-actions {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    justify-self: end;
+  }
+
+  .dfw-row-act {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+
+  .dfw-task-row.is-archived::before {
+    top: 12px;
+    bottom: 12px;
+  }
+
+  .dfw-task-archnote {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dfw-view-tasks .dfw-task-toolbar .dfw-segment-btn {
+    gap: 3px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+  }
+
+  .dfw-view-tasks .dfw-task-toolbar .dfw-segment-btn > span {
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    font-size: 8.5px;
+  }
+}

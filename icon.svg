@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="dft-bench-title">
+  <title id="dft-bench-title">轻量 DFT 研究台</title>
+  <defs>
+    <linearGradient id="dftb-icon-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d5ef5"/>
+      <stop offset="1" stop-color="#1497c6"/>
+    </linearGradient>
+    <linearGradient id="dftb-icon-face" x1="20" y1="20" x2="46" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#dftb-icon-bg)"/>
+  <path d="M32 11.5 49.5 21.5 49.5 39.5 32 49.5 14.5 39.5 14.5 21.5Z" fill="url(#dftb-icon-face)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M14.5 21.5 32 31.5 49.5 21.5M32 31.5V49.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 11.5V20M14.5 21.5 23 26.5M49.5 21.5 41 26.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="32" cy="11.5" r="3" fill="#ffffff"/>
+  <circle cx="14.5" cy="21.5" r="2.6" fill="#ffffff" fill-opacity="0.9"/>
+  <circle cx="49.5" cy="21.5" r="2.6" fill="#ffffff" fill-opacity="0.9"/>
+  <circle cx="45.2" cy="45.2" r="4.6" fill="#ffcf70"/>
+  <circle cx="45.2" cy="45.2" r="1.8" fill="#7a4a00" fill-opacity="0.55"/>
+</svg>

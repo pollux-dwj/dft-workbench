@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Lightweight DFT research bench",
+    "description": "Adds a local-first DFT research workbench for personal HPC/Slurm setups to the DSH sidebar. Follow a job snapshot, inspect convergence and risks, compare calculation settings, manage a submission queue and core budget, organise projects and conclusions, and ask a context-aware agent inside the page. The ledger stays on this machine, and submissions or cancellations always require explicit confirmation."
+  }
+}

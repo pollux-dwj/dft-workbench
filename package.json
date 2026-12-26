@@ -1,0 +1,58 @@
+{
+  "name": "@dsh-local/view-89f2e89a-5ff1-493e-a144-3c16df3ce6d9",
+  "version": "2.0.0",
+  "private": true,
+  "description": "轻量 DFT 研究台：面向 DSH 的本地优先 Slurm 计算台账、收敛预测、投递队列、项目知识与上下文分析视图。",
+  "homepage": "https://github.com/pollux-dwj/dft-workbench#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pollux-dwj/dft-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pollux-dwj/dft-workbench/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "client.js",
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "src",
+    "scripts",
+    "remote",
+    "data/.gitkeep",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT"
+}
