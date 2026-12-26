@@ -113,7 +113,7 @@ ssh my-hpc "python -c 'import socket; print(socket.gethostname())'"
 
 ## 🔐 数据、隐私与安全边界
 
-- **不提交真实台账。** `data/workbench-state.json` 可能包含作业名、主机名、集群目录、结论文本和会话信息；它已被 `.gitignore` 忽略，`data/` 在仓库里只保留 `.gitkeep` 占位。`.env`、`.env.*`、日志和 `node_modules/` 也被忽略。
+
 - **插件不附送集群身份。** 源码中没有硬编码的集群主机名、用户名、项目根目录、Slurm 分区、账号或密钥。所有部署相关的值都来自你本机的 SSH config 和环境变量。
 - **只读采集。** `remote/collect_snapshot.py` 通过 stdin 在远端执行，只运行读取类 Slurm 命令并读取输出文件，不创建、修改或删除远端文件；它向 stdout 输出一份 JSON，诊断信息走 stderr。
 - **受控的远端写操作。** 只有主机侧 `/dft-bench-api/job-action` 的 `submit-plan` 与 `cancel-job` 会调用 `sbatch` / `scancel`，并且要求请求中带 `confirm: true`；页面会先显示将要执行的命令和目录。提交目录还受 `DFT_BENCH_ALLOWED_WORKDIR_ROOT` 约束。
