@@ -15,6 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => existsSync(path.join(ROOT, rel));
 const results = [];
+const normalizeText = (text) => text.replace(/\r\n?/g, '\n');
 
 async function check(name, fn) {
   try {
@@ -68,7 +69,7 @@ await check('source, runtime assets and community files are present', () => {
   for (const rel of [
     'src/domain.js', 'src/index.js', 'src/client.template.js', 'remote/collect_snapshot.py',
     'cordis.patch.yml', 'icon.svg', 'locale/zh.json', 'locale/en.json',
-    'README.md', 'LICENSE', '.gitignore', 'data/.gitkeep',
+    'README.md', 'LICENSE', '.gitignore', '.gitattributes', 'data/.gitkeep',
   ]) {
     assert.ok(exists(rel), `missing ${rel}`);
   }
@@ -82,15 +83,23 @@ await check('built artifacts match the current source', () => {
   const uiFiles = readdirSync(path.join(ROOT, 'src', 'ui')).filter((n) => n.endsWith('.js')).sort();
   assert.deepEqual(uiFiles, uiModules);
   assert.deepEqual(styleFiles, styleModules);
-  const template = read('src/client.template.js');
-  const css = styleFiles.map((name) => read(`src/styles/${name}`)).join('\n');
-  const ui = uiFiles.map((name) => read(`src/ui/${name}`)).join('\n\n');
+  const template = normalizeText(read('src/client.template.js'));
+  const css = styleFiles.map((name) => normalizeText(read(`src/styles/${name}`))).join('\n');
+  const ui = uiFiles.map((name) => normalizeText(read(`src/ui/${name}`))).join('\n\n');
   const client = template
     .replace("/*__DFT_CSS__*/ ''", () => JSON.stringify(css))
     .replace('/*__DFT_UI__*/', () => ui);
-  assert.equal(read('client.js'), client.endsWith('\n') ? client : `${client}\n`, 'client.js is stale — run npm run build');
-  const host = read('src/index.js');
-  assert.equal(read('index.js'), host.endsWith('\n') ? host : `${host}\n`, 'index.js is stale — run npm run build');
+  assert.equal(
+    normalizeText(read('client.js')),
+    client.endsWith('\n') ? client : `${client}\n`,
+    'client.js is stale — run npm run build',
+  );
+  const host = normalizeText(read('src/index.js'));
+  assert.equal(
+    normalizeText(read('index.js')),
+    host.endsWith('\n') ? host : `${host}\n`,
+    'index.js is stale — run npm run build',
+  );
 });
 
 await check('built client is a complete DSH web bundle', () => {
@@ -212,6 +221,7 @@ await check('README covers setup, privacy boundaries and licence', () => {
   const ignore = read('.gitignore');
   assert.ok(ignore.includes('/data/workbench-state.json'));
   assert.ok(ignore.includes('.env'));
+  assert.match(read('.gitattributes'), /\* text=auto eol=lf/);
 });
 
 const failed = results.filter((r) => !r.ok);

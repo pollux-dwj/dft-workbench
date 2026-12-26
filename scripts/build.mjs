@@ -11,6 +11,12 @@ const CLIENT_OUT = path.join(ROOT, 'client.js');
 const HOST_SRC = path.join(ROOT, 'src', 'index.js');
 const HOST_OUT = path.join(ROOT, 'index.js');
 
+// Git users on Windows may check text files out with CRLF. Build outputs stay
+// LF regardless of the checkout so byte-level freshness checks are portable.
+function normalizeText(text) {
+  return text.replace(/\r\n?/g, '\n');
+}
+
 function countOccurrences(haystack, needle) {
   let count = 0;
   let index = 0;
@@ -33,12 +39,12 @@ async function build() {
   if (styleFiles.length === 0) throw new Error('No CSS files found under src/styles');
   if (uiFiles.length === 0) throw new Error('No UI modules found under src/ui');
 
-  const [template, hostSource, ...parts] = await Promise.all([
+  const [template, hostSource, ...parts] = (await Promise.all([
     readFile(TEMPLATE_PATH, 'utf8'),
     readFile(HOST_SRC, 'utf8'),
     ...styleFiles.map((name) => readFile(path.join(STYLE_DIR, name), 'utf8')),
     ...uiFiles.map((name) => readFile(path.join(UI_DIR, name), 'utf8')),
-  ]);
+  ])).map(normalizeText);
 
   const styleTexts = parts.slice(0, styleFiles.length);
   const uiTexts = parts.slice(styleFiles.length);
