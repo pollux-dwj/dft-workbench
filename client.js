@@ -4330,7 +4330,7 @@ function dfwRenderTopbar(app) {
     <div class="dfw-topbar-inner">
       <button type="button" class="dfw-brand" data-action="nav" data-view="overview" aria-label="回到总览">
         <span class="dfw-brand-mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.9 20 7.35v9.3L12 21.1 4 16.65v-9.3L12 2.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8.4v6.2M8.8 11.9h6.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" opacity="0.55"/><circle cx="12" cy="7.6" r="1.5" fill="currentColor"/><circle cx="8.2" cy="14.7" r="1.5" fill="currentColor"/><circle cx="15.8" cy="14.7" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg></span>
-        <span class="dfw-brand-text"><strong>轻量 DFT 研究台</strong><small>HPC · 当前账号 · 真实台账</small></span>
+        <span class="dfw-brand-text"><strong>轻量 DFT 研究台</strong><small>HPC · 当前账号 · 本地台账</small></span>
       </button>
       <nav class="dfw-nav" role="tablist" aria-label="研究台视图">${nav}</nav>
       <div class="dfw-topbar-actions">

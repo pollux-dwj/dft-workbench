@@ -58,6 +58,7 @@ await check('package manifest describes the DSH plugin bundle', () => {
   for (const rel of ['client.js', 'index.js', 'src', 'scripts', 'remote', 'README.md', 'LICENSE']) {
     assert.ok(pkg.files.includes(rel), `files must include ${rel}`);
   }
+  assert.ok(pkg.files.includes('docs/screenshots'), 'files must include docs/screenshots');
   assert.ok(exists('LICENSE'));
   assert.match(read('LICENSE'), /MIT License/);
   assert.match(read('LICENSE'), /Copyright \(c\) 2026 pollux-dwj/);
@@ -75,6 +76,29 @@ await check('source, runtime assets and community files are present', () => {
   }
   for (const old of ['src/styles.css', 'scripts/initial-data.mjs', 'data/initial-content.txt', 'docs/DETAIL.md']) {
     assert.ok(!exists(old), `legacy file should not be present: ${old}`);
+  }
+});
+
+await check('screenshots are valid PNGs and referenced from README', () => {
+  const screenshots = ['overview.png', 'tasks.png', 'task-detail.png', 'queue.png', 'server.png'];
+  const readme = read('README.md');
+  const doc = read('docs/screenshots/README.md');
+  assert.match(doc, /合成演示数据/);
+  assert.match(doc, /client\.js/);
+  for (const name of screenshots) {
+    const rel = `docs/screenshots/${name}`;
+    assert.ok(exists(rel), `missing ${rel}`);
+    const data = readFileSync(path.join(ROOT, rel));
+    assert.deepEqual(
+      [...data.subarray(0, 8)],
+      [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+      `${rel} must be a PNG`,
+    );
+    assert.ok(data.length > 100_000, `${rel} looks unexpectedly small`);
+    const width = data.readUInt32BE(16);
+    const height = data.readUInt32BE(20);
+    assert.ok(width >= 1400 && height >= 1000, `${rel} is unexpectedly small (${width}x${height})`);
+    assert.ok(readme.includes(rel), `README should embed ${rel}`);
   }
 });
 

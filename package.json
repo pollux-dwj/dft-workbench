@@ -50,6 +50,7 @@
     "src",
     "scripts",
     "remote",
+    "docs/screenshots",
     "data/.gitkeep",
     "README.md",
     "LICENSE"

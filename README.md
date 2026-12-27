@@ -19,6 +19,41 @@
 
 ---
 
+## 🖼️ 界面预览
+
+<p align="center">
+  <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" width="100%" alt="总览：运行作业、核数额度、下一投递窗口、收敛趋势与待办备忘"></a>
+</p>
+<p align="center"><sub><b>总览</b> · 一眼看到运行中的作业、核数额度、下一投递窗口、收敛曲线和待办备忘</sub></p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/screenshots/tasks.png"><img src="docs/screenshots/tasks.png" width="100%" alt="任务台账：运行中、排队中、已完成作业及对比栏"></a>
+<p align="center"><sub><b>任务台账</b> · 作业筛选、状态摘要、收敛进度与预计释放时间</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="docs/screenshots/task-detail.png"><img src="docs/screenshots/task-detail.png" width="100%" alt="任务详情：力与能量收敛曲线、收敛判据、ETA 预测及 INCAR 快照"></a>
+<p align="center"><sub><b>任务详情</b> · 力 / 能量收敛、ETA 预测、INCAR 快照</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/screenshots/queue.png"><img src="docs/screenshots/queue.png" width="100%" alt="投递队列：待投递计划、核数预算和窗口计算器"></a>
+<p align="center"><sub><b>投递队列</b> · 待投递计划、核数计算器与下一次投递窗口</sub></p>
+</td>
+<td width="50%" valign="top">
+<a href="docs/screenshots/server.png"><img src="docs/screenshots/server.png" width="100%" alt="服务器与同步：核数额度、分区与节点占用、释放时间线"></a>
+<p align="center"><sub><b>服务器与同步</b> · 核数额度、分区占用与释放预测</sub></p>
+</td>
+</tr>
+</table>
+
+> [!NOTE]
+> 以上是插件的界面预览：由仓库中的 `client.js` 与样式在无头 Chromium 中离线渲染，不包含 DSH 外壳。截图中的任务名、作业 ID、能量、受力、路径和集群信息均为**合成演示数据**，不对应真实计算或科研结果。来源与说明见 [docs/screenshots/README.md](docs/screenshots/README.md)。
+
+---
+
 ## ✨ 功能
 
 | 视图 | 能做什么 |
@@ -184,6 +219,7 @@ dft-workbench/
 ├─ scripts/
 │  ├─ build.mjs              # 零依赖构建：生成 client.js / index.js
 │  └─ check.mjs              # 零依赖自检：构建新鲜度、语法、领域测试
+├─ docs/screenshots/         # README 使用的界面预览 PNG 与数据说明
 ├─ locale/                   # 中英文插件元数据
 ├─ data/.gitkeep             # 仅占位；运行时的台账 JSON 不入库
 ├─ cordis.patch.yml          # DSH bundle 注册补丁
@@ -216,7 +252,7 @@ node scripts/build.mjs
 node scripts/check.mjs
 ```
 
-自检覆盖：插件清单和 MIT 许可文件、源码模块和构建产物是否同步、两个构建文件的语法检查、领域层空状态 / 设置校验 / 项目→计划→提交的迁移与 JSON 往返、README 必备配置说明和 `.gitignore` 边界。
+自检覆盖：插件清单和 MIT 许可文件、源码模块和构建产物是否同步、两个构建文件的语法检查、领域层空状态 / 设置校验 / 项目→计划→提交的迁移与 JSON 往返、README 必备配置说明和 `.gitignore` 边界、示例截图文件与 README 引用是否完整。
 
 **修改 UI 时：** 只改 `src/ui/*.js`、`src/styles/*.css` 或 `src/client.template.js`；只改 `src/index.js` 的 Host 逻辑时也请运行构建，因为 `index.js` 是复制生成物。提交前请同时提交重新构建的 `client.js` / `index.js`，并确认 `npm test` 全部通过。
 
